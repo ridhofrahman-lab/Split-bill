@@ -261,12 +261,16 @@
         <div class="card">
             <div class="fees-grid">
                 <div>
-                    <label class="input-label">Ongkir</label>
+                    <label class="input-label">Ongkos kirim</label>
                     <input type="number" id="ongkir" placeholder="0">
                 </div>
                 <div>
-                    <label class="input-label">Layanan/App</label>
+                    <label class="input-label">Biaya layanan</label>
                     <input type="number" id="service" placeholder="0">
+                </div>
+                <div>
+                    <label class="input-label">Biaya platform</label>
+                    <input type="number" id="platform" placeholder="0">
                 </div>
                 <div class="full-width">
                     <label class="input-label">Total Diskon</label>
@@ -310,6 +314,7 @@
         function calculate() {
             const ongkir = parseFloat(document.getElementById('ongkir').value) || 0;
             const service = parseFloat(document.getElementById('service').value) || 0;
+            const platform = parseFloat(document.getElementById('platform').value) || 0;
             const totalDiskon = parseFloat(document.getElementById('diskon').value) || 0;
 
             const names = document.getElementsByClassName('p-name');
@@ -333,7 +338,7 @@
             }
 
             // Biaya dibagi setara
-            const feePerPerson = (ongkir + service) / peopleData.length;
+            const feePerPerson = (ongkir + service + platform) / peopleData.length;
 
             let html = "";
             let finalGrandTotal = 0;
@@ -352,7 +357,7 @@
                     </div>
                     <div style="text-align: right">
                         <div class="res-val">Rp ${Math.round(finalPrice).toLocaleString('id-ID')}</div>
-                        <div class="detail-sub">+Biaya App: ${Math.round(feePerPerson).toLocaleString('id-ID')}</div>
+                        <div class="detail-sub">+Biaya Lain: ${Math.round(feePerPerson).toLocaleString('id-ID')}</div>
                     </div>
                 </div>`;
             });
