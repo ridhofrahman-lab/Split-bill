@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Seplit bill - Udadido</title>
+    <!-- Import Geist Font -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/geist@1.3.0/dist/fonts/geist.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #64748b;
+            --success: #059669;
+            --danger: #dc2626;
+            --background: #f8fafc;
+            --card: #ffffff;
+            --text: #0f172a;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Geist Sans', 'Inter', sans-serif;
+            background-color: var(--background);
+            color: var(--text);
+            margin: 0;
+            padding: 20px 15px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 480px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        header h1 {
+            font-size: 28px;
+            font-weight: 800;
+            margin: 0;
+            letter-spacing: -0.04em;
+            color: #1e293b;
+        }
+
+        header p {
+            font-size: 14px;
+            color: var(--secondary);
+            margin-top: 5px;
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.04);
+            margin-bottom: 24px;
+            border: 1px solid #f1f5f9;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 6px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: inherit;
+            outline: none;
+            transition: all 0.2s;
+            background: #fcfcfd;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        .person-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+            align-items: center;
+        }
+
+        .person-row input[type="text"] {
+            flex: 2;
+        }
+
+        .person-row input[type="number"] {
+            flex: 1.5;
+        }
+
+        .btn-remove {
+            background: #fff;
+            color: var(--danger);
+            border: 1px solid #fee2e2;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            font-size: 22px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-add {
+            background: #f0f7ff;
+            color: var(--primary);
+            border: 1px dashed var(--primary);
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-add:active {
+            background: #e0efff;
+        }
+
+        .fees-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .full-width {
+            grid-column: span 2;
+        }
+
+        .btn-calculate {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 18px;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.4);
+            transition: 0.2s;
+        }
+
+        .btn-calculate:active {
+            transform: scale(0.98);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 14px;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+
+        .footer b {
+            color: #1e293b;
+            font-weight: 700;
+        }
+
+        /* Result Section */
+        .result-card {
+            background: #0f172a;
+            color: white;
+            border-radius: 20px;
+            padding: 24px;
+            margin-top: 30px;
+            display: none;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 16px 0;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .res-name {
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .res-val {
+            font-weight: 700;
+            color: #60a5fa;
+            font-size: 16px;
+        }
+
+        .grand-total {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #1e293b;
+            font-size: 20px;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .detail-sub {
+            font-size: 11px;
+            color: #94a3b8;
+            margin-top: 2px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="app-container">
+        <header>
+            <h1>Bayar berapa ayas?</h1>
+            <p>Buat ngitung tagihan makan</p>
+        </header>
+
+        <!-- 1. Daftar Pesanan -->
+        <div class="section-title">Siapa aja yang pesen?</div>
+        <div class="card">
+            <div id="people-list">
+                <div class="person-row">
+                    <input type="text" placeholder="Nama" class="p-name">
+                    <input type="number" placeholder="Total harga" class="p-price">
+                    <button class="btn-remove" onclick="this.parentElement.remove()">×</button>
+                </div>
+            </div>
+            <button class="btn-add" onclick="addPerson()">+ Tambah orang</button>
+        </div>
+
+        <!-- 2. Biaya & Diskon -->
+        <div class="section-title">Detail Biaya & Diskon</div>
+        <div class="card">
+            <div class="fees-grid">
+                <div>
+                    <label class="input-label">Ongkir</label>
+                    <input type="number" id="ongkir" placeholder="0">
+                </div>
+                <div>
+                    <label class="input-label">Layanan/App</label>
+                    <input type="number" id="service" placeholder="0">
+                </div>
+                <div class="full-width">
+                    <label class="input-label">Total Diskon</label>
+                    <input type="number" id="diskon" placeholder="0" style="color: var(--success); font-weight: bold;">
+                </div>
+            </div>
+        </div>
+
+        <!-- Tombol Hitung -->
+        <button class="btn-calculate" onclick="calculate()">Hitung Sekarang</button>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            Made with 😆 by <b>Udadido</b>
+        </div>
+
+        <!-- 3. Hasil -->
+        <div id="result-card" class="result-card">
+            <div
+                style="text-align: center; font-size: 12px; color: #94a3b8; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 0.1em;">
+                Iki rinciane:</div>
+            <div id="result-detail"></div>
+            <div id="result-total" class="grand-total"></div>
+        </div>
+
+        <div style="height: 60px;"></div>
+    </div>
+
+    <script>
+        function addPerson() {
+            const div = document.createElement('div');
+            div.className = 'person-row';
+            div.innerHTML = `
+            <input type="text" placeholder="Nama" class="p-name">
+            <input type="number" placeholder="Total harga" class="p-price">
+            <button class="btn-remove" onclick="this.parentElement.remove()">×</button>
+        `;
+            document.getElementById('people-list').appendChild(div);
+        }
+
+        function calculate() {
+            const ongkir = parseFloat(document.getElementById('ongkir').value) || 0;
+            const service = parseFloat(document.getElementById('service').value) || 0;
+            const totalDiskon = parseFloat(document.getElementById('diskon').value) || 0;
+
+            const names = document.getElementsByClassName('p-name');
+            const prices = document.getElementsByClassName('p-price');
+
+            let peopleData = [];
+            let totalFoodPrice = 0;
+
+            for (let i = 0; i < prices.length; i++) {
+                let price = parseFloat(prices[i].value) || 0;
+                let name = names[i].value || "Wong " + (i + 1);
+                if (price > 0) {
+                    totalFoodPrice += price;
+                    peopleData.push({ name: name, foodPrice: price });
+                }
+            }
+
+            if (peopleData.length === 0) {
+                alert("Lebokne rego pangane sik!");
+                return;
+            }
+
+            // Biaya dibagi setara
+            const feePerPerson = (ongkir + service) / peopleData.length;
+
+            let html = "";
+            let finalGrandTotal = 0;
+
+            peopleData.forEach(person => {
+                // Diskon proporsional
+                let porsiDiskon = (person.foodPrice / totalFoodPrice) * totalDiskon;
+                let finalPrice = (person.foodPrice - porsiDiskon) + feePerPerson;
+                finalGrandTotal += finalPrice;
+
+                html += `
+                <div class="result-item">
+                    <div>
+                        <div class="res-name">${person.name}</div>
+                        <div class="detail-sub">Mangan: ${Math.round(person.foodPrice).toLocaleString('id-ID')} | Disk: -${Math.round(porsiDiskon).toLocaleString('id-ID')}</div>
+                    </div>
+                    <div style="text-align: right">
+                        <div class="res-val">Rp ${Math.round(finalPrice).toLocaleString('id-ID')}</div>
+                        <div class="detail-sub">+Biaya App: ${Math.round(feePerPerson).toLocaleString('id-ID')}</div>
+                    </div>
+                </div>`;
+            });
+
+            document.getElementById('result-detail').innerHTML = html;
+            document.getElementById('result-total').innerHTML = `Total Aplikasi: Rp ${Math.round(finalGrandTotal).toLocaleString('id-ID')}`;
+
+            const resCard = document.getElementById('result-card');
+            resCard.style.display = "block";
+
+            window.scrollTo({ top: resCard.offsetTop - 20, behavior: 'smooth' });
+        }
+    </script>
+
+</body>
+
+</html>
