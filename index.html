@@ -149,12 +149,18 @@
 
         .fees-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: repeat(3, 1fr);
             gap: 12px;
         }
 
         .full-width {
-            grid-column: span 2;
+            grid-column: span 3;
+        }
+
+        .separator-dashed {
+            grid-column: span 3;
+            border-bottom: 1px dashed #cbd5e1;
+            margin: 8px 0 4px 0;
         }
 
         .btn-calculate {
@@ -272,6 +278,7 @@
                     <label class="input-label">Biaya platform</label>
                     <input type="number" id="platform" placeholder="0">
                 </div>
+                <div class="separator-dashed"></div>
                 <div class="full-width">
                     <label class="input-label">Total Diskon</label>
                     <input type="number" id="diskon" placeholder="0" style="color: var(--success); font-weight: bold;">
